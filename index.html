@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldBook - Sua Biblioteca Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4e54c8;
+            --primary-dark: #3f43a7;
+            --secondary: #ff7e5f;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --success: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Merriweather', serif;
+            color: var(--dark);
+            background-color: #f9f9f9;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(rgba(78, 84, 200, 0.9), rgba(78, 84, 200, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234e54c8"/><path d="M0 0L100 100" stroke="%233f43a7" stroke-width="2"/><path d="M100 0L0 100" stroke="%233f43a7" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            background: #ff6b4a;
+        }
+        
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* E-books */
+        .ebooks {
+            padding: 80px 0;
+            background: #f1f5f9;
+        }
+        
+        .ebooks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .ebook-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .ebook-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ebook-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+        
+        .ebook-content {
+            padding: 20px;
+        }
+        
+        .ebook-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .ebook-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .ebook-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+        
+        .author-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+        
+        /* Animation */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Checkout Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        .modal h2 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .modal p {
+            margin-bottom: 25px;
+            color: var(--gray);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>WorldBook</span>
+            </div>
+            <nav>
+                <ul id="menu">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#ebooks">E-books</a></li>
+                    <li><a href="#features">Vantagens</a></li>
+                    <li><a href="#testimonials">Depoimentos</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Transforme seu conhecimento com nossos E-books</h1>
+            <p>Descubra centenas de livros digitais sobre os mais variados temas. Aprendizado instantâneo, a qualquer hora e em qualquer lugar.</p>
+            <a href="#ebooks" class="btn">Ver E-books</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Por que escolher nossos E-books?</h2>
+                <p>Oferecemos uma experiência de leitura digital incomparável com vantagens exclusivas</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Download Imediato</h3>
+                    <p>Receba seu e-book instantaneamente após a confirmação do pagamento</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Leitura em Qualquer Dispositivo</h3>
+                    <p>Leia no celular, tablet, computador ou e-reader</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Compra Segura</h3>
+                    <p>Processo de pagamento criptografado e seguro</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-books Section -->
+    <section class="ebooks" id="ebooks">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos E-books em Destaque</h2>
+                <p>Confira os livros digitais mais populares da nossa plataforma</p>
+            </div>
+            <div class="ebooks-grid">
+                <div class="ebook-card">
+                    <div class="ebook-img">
+                        <i class="	fas fa-chart-line"></i>
+                    </div>
+                    <div class="ebook-content">
+                        <h3>O Manual do Investidor Inteligente</h3>
+                        <p>WorldBook.</p>
+                        <div class="ebook-price">R$ 9,99</div>
+                        <button class="btn buy-btn" data-product="O Manual do Investidor Inteligente" data-link="https://pay.hotmart.com/R101905623W">Comprar Agora</button>
+                    </div>
+                </div>
+                <div class="ebook-card">
+                    <div class="ebook-img">
+                        <i class="fas fa-vihara"></i>
+                    </div>
+                    <div class="ebook-content">
+                        <h3>A Arte da Guerra</h3>
+                        <p>WorldBook.</p>
+                        <div class="ebook-price">R$ 9,99</div>
+                        <button class="btn buy-btn" data-product="A Arte da Guerra" data-link="https://pay.hotmart.com/R101906218F">Comprar Agora</button>
+                    </div>
+                </div>
+                <div class="ebook-card">
+                    <div class="ebook-img">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="ebook-content">
+                        <h3>Receitas Low Carb para o Dia a Dia</h3>
+                        <p>Mais de 100 receitas deliciosas e saudáveis para manter a forma sem sacrifício.</p>
+                        <div class="ebook-price">R$ 29,90</div>
+                        <button class="btn buy-btn" data-product="Receitas Low Carb para o Dia a Dia" data-link="https://suaplataforma.com/checkout/receitas">Comprar Agora</button>
+                    </div>
+                </div>
+                <div class="ebook-card">
+                    <div class="ebook-img">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="ebook-content">
+                        <h3>Guia de Meditação para Iniciantes</h3>
+                        <p>Aprenda técnicas de meditação para reduzir o estresse e melhorar seu bem-estar.</p>
+                        <div class="ebook-price">R$ 34,90</div>
+                        <button class="btn buy-btn" data-product="Guia de Meditação para Iniciantes" data-link="https://suaplataforma.com/checkout/meditacao">Comprar Agora</button>
+                    </div>
+                </div>
+                <div class="ebook-card">
+                    <div class="ebook-img">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <div class="ebook-content">
+                        <h3>Investimentos para Iniciantes</h3>
+                        <p>Descubra como fazer seu dinheiro trabalhar para você com estratégias simples.</p>
+                        <div class="ebook-price">R$ 42,90</div>
+                        <button class="btn buy-btn" data-product="Investimentos para Iniciantes" data-link="https://suaplataforma.com/checkout/investimentos">Comprar Agora</button>
+                    </div>
+                </div>
+                <div class="ebook-card">
+                    <div class="ebook-img">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="ebook-content">
+                        <h3>Treino em Casa: 30 Dias de Transformação</h3>
+                        <p>Programa completo de exercícios para fazer em casa sem necessidade de equipamentos.</p>
+                        <div class="ebook-price">R$ 37,90</div>
+                        <button class="btn buy-btn" data-product="Treino em Casa: 30 Dias de Transformação" data-link="https://suaplataforma.com/checkout/treino">Comprar Agora</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que nossos leitores dizem</h2>
+                <p>Depoimentos de clientes satisfeitos com nossa plataforma</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Comprei o e-book de JavaScript e superou minhas expectativas. O conteúdo é claro e objetivo, e pude aplicar os conhecimentos imediatamente no meu trabalho."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">C</div>
+                        <div class="author-info">
+                            <h4>Carlos Silva</h4>
+                            <p>Desenvolvedor Front-end</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"O e-book de Marketing Digital mudou completamente minha estratégia de negócios. Em apenas 2 meses, minhas vendas online aumentaram 65%."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Amanda Santos</h4>
+                            <p>Empreendedora</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As receitas low carb são deliciosas e fáceis de fazer. Perdi 8kg em 2 meses sem deixar de comer bem. Recomendo muito!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>Marina Oliveira</h4>
+                            <p>Nutricionista</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>WorldBook</h3>
+                    <p>Sua plataforma de e-books confiável, com milhares de títulos para transformar seu conhecimento.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#ebooks">E-books</a></li>
+                        <li><a href="#features">Vantagens</a></li>
+                        <li><a href="#testimonials">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i>magnoprograming@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                        <li><i class="fas fa-map-marker-alt"></i> São Paulo, Brasil</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 WorldBook - Todos os direitos reservados</p>
+                <p>Desenvolvido por Wendell Magno</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Redirecionando para o Checkout</h2>
+            <p>Você está sendo redirecionado para nossa plataforma segura de pagamentos para finalizar sua compra do produto: <strong id="productName"></strong></p>
+            <p>Aguarde alguns instantes...</p>
+            <div class="btn" id="redirectBtn">Ir para o Pagamento</div>
+        </div>
+    </div>
+
+    <script>
+        // Menu mobile toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('menu').classList.toggle('active');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('menu').classList.remove('active');
+                }
+            });
+        });
+
+        // Buy button functionality
+        const buyButtons = document.querySelectorAll('.buy-btn');
+        const modal = document.getElementById('checkoutModal');
+        const productName = document.getElementById('productName');
+        const closeModal = document.getElementById('closeModal');
+        const redirectBtn = document.getElementById('redirectBtn');
+
+        let checkoutUrl = '';
+
+        buyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const product = this.getAttribute('data-product');
+                checkoutUrl = this.getAttribute('data-link');
+                
+                productName.textContent = product;
+                modal.classList.add('active');
+            });
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            modal.classList.remove('active');
+        });
+
+        // Redirect to checkout platform
+        redirectBtn.addEventListener('click', function() {
+            // Redireciona para a plataforma de vendas específica do produto
+            window.location.href = checkoutUrl;
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Animation on scroll
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.feature-card, .ebook-card, .testimonial-card');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                // If element is in viewport
+                if(position.top < window.innerHeight - 100) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Initially set elements to be invisible
+        document.querySelectorAll('.feature-card, .ebook-card, .testimonial-card').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s, transform 0.5s';
+        });
+
+        // Check animation on scroll and load
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+        // Criar elementos de fundo animados
+        const backgroundElements = document.querySelector('.background-elements');
+        const bookIcons = ['📚', '📖', '📕', '📗', '📘', '📙'];
+        const quoteIcons = ['“', '”', '“', '”'];
+        
+        for (let i = 0; i < 20; i++) {
+            const bookIcon = document.createElement('div');
+            bookIcon.className = 'book-icon';
+            bookIcon.textContent = bookIcons[Math.floor(Math.random() * bookIcons.length)];
+            bookIcon.style.left = `${Math.random() * 100}%`;
+            bookIcon.style.animationDelay = `${Math.random() * 15}s`;
+            backgroundElements.appendChild(bookIcon);
+        }
+        
+        for (let i = 0; i < 15; i++) {
+            const quoteIcon = document.createElement('div');
+            quoteIcon.className = 'quote-icon';
+            quoteIcon.textContent = quoteIcons[Math.floor(Math.random() * quoteIcons.length)];
+            quoteIcon.style.left = `${Math.random() * 100}%`;
+            quoteIcon.style.animationDelay = `${Math.random() * 12}s`;
+            backgroundElements.appendChild(quoteIcon);
+        }
+    </script>
+</body>
+</html>
